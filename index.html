@@ -1,0 +1,522 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Turbo Hub - Official Apps</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #080d19;
+  --card: #111a2b;
+  --border: #25334a;
+  --text: #f5f7ff;
+  --muted: #96a4bb;
+  --blue: #3988ff;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  border-bottom: 1px solid var(--border);
+  background: #0b1220;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg,#3988ff,#7958ff);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+}
+
+.logo span {
+  color: #5599ff;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  color: #bdc9dc;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: white;
+}
+
+.hero {
+  max-width: 1150px;
+  margin: 55px auto 35px;
+  padding: 50px 35px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 85% 20%,#263e79 0%,transparent 35%),
+    linear-gradient(120deg,#142747,#10182d);
+  border: 1px solid #293e66;
+}
+
+.tag {
+  color: #83b6ff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(32px,6vw,52px);
+  margin: 20px 0 12px;
+}
+
+.hero h1 span {
+  color: #65a5ff;
+}
+
+.hero p {
+  color: #b6c6dc;
+  line-height: 1.7;
+  max-width: 550px;
+}
+
+.search-box {
+  margin-top: 27px;
+  max-width: 430px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 15px 18px;
+  border: 1px solid #405574;
+  background: #0b1528;
+  color: white;
+  border-radius: 10px;
+  outline: none;
+  font-size: 15px;
+}
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 10px 20px 70px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 35px 0 22px;
+}
+
+.section-head h2 {
+  font-size: 23px;
+}
+
+.section-head p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.app-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 23px;
+  transition: .2s;
+}
+
+.app-card:hover {
+  transform: translateY(-4px);
+  border-color: #477fc9;
+}
+
+.app-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 16px;
+  background: #1b2e4d;
+  display: grid;
+  place-items: center;
+  font-size: 31px;
+  margin-bottom: 20px;
+}
+
+.app-card h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 40px;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 19px 0;
+  font-size: 12px;
+}
+
+.version {
+  color: #a9caff;
+}
+
+.status {
+  color: #60dca0;
+  background: #153a30;
+  padding: 6px 9px;
+  border-radius: 20px;
+}
+
+.download-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  padding: 13px;
+  background: var(--blue);
+  color: white;
+  border-radius: 9px;
+  font-weight: bold;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+}
+
+.download-btn:hover {
+  background: #226bd7;
+}
+
+.download-btn.disabled {
+  background: #34445d;
+  color: #aab6c7;
+  cursor: not-allowed;
+}
+
+.info {
+  margin-top: 50px;
+  padding: 27px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #10192a;
+  text-align: center;
+}
+
+.info h2 {
+  margin-bottom: 12px;
+}
+
+.info p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 30px 15px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer strong {
+  color: #70aaff;
+}
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 30px;
+  display: none;
+}
+
+@media(max-width:800px) {
+  .app-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  header {
+    padding: 0 18px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  .hero {
+    margin: 25px 15px;
+    padding: 35px 22px;
+  }
+}
+
+@media(max-width:520px) {
+  .app-grid {
+    grid-template-columns: 1fr;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">⚡</div>
+    TURBO<span> HUB</span>
+  </div>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#apps">Apps</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="tag">OFFICIAL TURBO PLATFORM</div>
+
+  <h1>One Hub.<br><span>Multiple Possibilities.</span></h1>
+
+  <p>
+    Discover all official Turbo applications.
+    Download useful tools, explore new products
+    and experience everything in one place.
+  </p>
+
+  <div class="search-box">
+    <input
+      type="search"
+      id="search"
+      placeholder="Search your applications..."
+    >
+  </div>
+</section>
+
+<main>
+
+  <div class="section-head" id="apps">
+    <div>
+      <h2>Our Applications</h2>
+      <p>Official products developed by Turbo.</p>
+    </div>
+    <span id="appCount">04 Apps</span>
+  </div>
+
+  <div class="app-grid" id="appGrid"></div>
+
+  <div class="empty" id="empty">
+    No applications found.
+  </div>
+
+  <section class="info" id="about">
+    <h2>About Turbo</h2>
+    <p>
+      Turbo is an independent digital products brand.
+      We build our own applications to make everyday
+      digital tasks simpler and more accessible.
+      All applications listed here are official Turbo products.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 <strong>TURBO</strong> · All Rights Reserved
+  <br><br>
+  Official Application Center
+</footer>
+
+<script>
+
+// =====================================
+// APP CATALOG
+// Add or update apps here only.
+// =====================================
+
+const apps = [
+
+  {
+    id: "browser",
+    name: "Turbo Browser",
+    icon: "🌐",
+    description: "Your modern web browsing experience.",
+    version: "1.0.0",
+    size: "APK",
+    status: "Available",
+    downloadUrl: "PASTE_BROWSER_RELEASE_URL"
+  },
+
+  {
+    id: "saver",
+    name: "Turbo Saver",
+    icon: "⬇️",
+    description: "Your media and download utility.",
+    version: "1.0.0",
+    size: "APK",
+    status: "Available",
+    downloadUrl: "PASTE_SAVER_RELEASE_URL"
+  },
+
+  {
+    id: "exam",
+    name: "Turbo Exam",
+    icon: "📄",
+    description: "Signature and photo resizing tools.",
+    version: "1.0.0",
+    size: "APK",
+    status: "Available",
+    downloadUrl: "PASTE_EXAM_RELEASE_URL"
+  },
+
+  {
+    id: "blinkqr",
+    name: "BlinkQR",
+    icon: "💬",
+    description: "QR-based communication application.",
+    version: "1.0.0",
+    size: "4.82 MB",
+    status: "Available",
+    downloadUrl: "https://github.com/Akhil80git/Hellox/releases/latest/download/BlinkQR.apk"
+  }
+
+];
+
+// =====================================
+// DISPLAY APPS
+// =====================================
+
+const grid = document.getElementById("appGrid");
+const search = document.getElementById("search");
+const empty = document.getElementById("empty");
+
+function renderApps(query = "") {
+
+  grid.innerHTML = "";
+
+  const filtered = apps.filter(app =>
+    app.name.toLowerCase().includes(query.toLowerCase())
+  );
+
+  document.getElementById("appCount").textContent =
+    filtered.length + " Apps";
+
+  empty.style.display = filtered.length ? "none" : "block";
+
+  filtered.forEach(app => {
+
+    const validLink =
+      app.downloadUrl.startsWith("https://") &&
+      !app.downloadUrl.includes("PASTE_");
+
+    const card = document.createElement("article");
+    card.className = "app-card";
+
+    const icon = document.createElement("div");
+    icon.className = "app-icon";
+    icon.textContent = app.icon;
+
+    const title = document.createElement("h3");
+    title.textContent = app.name;
+
+    const description = document.createElement("p");
+    description.className = "description";
+    description.textContent = app.description;
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+
+    const version = document.createElement("span");
+    version.className = "version";
+    version.textContent = "Version " + app.version;
+
+    const status = document.createElement("span");
+    status.className = "status";
+    status.textContent = app.status;
+
+    meta.append(version, status);
+
+    const button = document.createElement("a");
+    button.className = "download-btn";
+
+    if (validLink) {
+      button.href = app.downloadUrl;
+      button.textContent = "↓  Download APK";
+      button.setAttribute("download", "");
+    } else {
+      button.href = "#";
+      button.textContent = "Download link coming soon";
+      button.classList.add("disabled");
+      button.addEventListener("click", e => e.preventDefault());
+    }
+
+    card.append(icon, title, description, meta, button);
+    grid.appendChild(card);
+
+  });
+}
+
+search.addEventListener("input", e => {
+  renderApps(e.target.value);
+});
+
+renderApps();
+
+</script>
+
+</body>
+</html>
